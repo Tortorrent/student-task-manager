@@ -1,0 +1,27 @@
+# Build outputs
+target/
+out/
+build/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local runtime task data
+tasks.txt
+tasks.tsv
+*.tmp
