@@ -57,6 +57,11 @@ if /i "%CMD%"=="demo" (
     exit /b !errorlevel!
 )
 
+if /i "%CMD%"=="shortcut" (
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\create-desktop-shortcut.ps1"
+    exit /b !errorlevel!
+)
+
 if /i "%CMD%"=="run" (
     call %MVN_CMD% -B javafx:run
     exit /b !errorlevel!
@@ -69,9 +74,10 @@ goto :usage
 echo Usage: run.bat [command]
 echo.
 echo Commands:
-echo   run      Launch the JavaFX desktop application (default)
-echo   demo     Launch the app preloaded with a copy of sample-tasks.tsv
-echo   test     Run all 24 headless JUnit 5 unit tests
-echo   build    Compile and package the application JAR
-echo   clean    Remove Maven build outputs
+echo   run       Launch the JavaFX desktop application (default)
+echo   demo      Launch the app preloaded with a copy of sample-tasks.tsv
+echo   shortcut  Create a Desktop shortcut with the custom app icon
+echo   test      Run all 24 headless JUnit 5 unit tests
+echo   build     Compile and package the application JAR
+echo   clean     Remove Maven build outputs
 exit /b 0

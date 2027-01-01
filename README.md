@@ -144,10 +144,11 @@ JavaFX 21 platform artifacts are pulled automatically by Maven through `org.open
 ### Windows one-click launcher (`run.bat`)
 
 ```bat
-run.bat demo     # Launch with a copy of sample-tasks.tsv
-run.bat run      # Launch with default storage (~/.student-task-manager/tasks.tsv)
-run.bat test     # Run all 24 headless JUnit 5 tests
-run.bat build    # Compile and package the JAR
+run.bat demo      # Launch with a copy of sample-tasks.tsv
+run.bat run       # Launch with default storage (~/.student-task-manager/tasks.tsv)
+run.bat shortcut  # Create a Windows Desktop icon shortcut (no console window)
+run.bat test      # Run all 24 headless JUnit 5 tests
+run.bat build     # Compile and package the JAR
 ```
 
 ### Run unit tests

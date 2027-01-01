@@ -15,6 +15,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -25,6 +26,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.io.InputStream;
 import java.net.URL;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -39,7 +41,13 @@ import java.util.UUID;
 public class StudentTaskManagerApp extends Application {
     private static final String ALL_COURSES_LABEL = "All Courses";
     private static final String STYLESHEET_PATH = "/com/example/studenttaskmanager/styles.css";
+    private static final String[] ICON_RESOURCE_PATHS = {
+            "/com/example/studenttaskmanager/icons/app-icon-32.png",
+            "/com/example/studenttaskmanager/icons/app-icon-64.png",
+            "/com/example/studenttaskmanager/icons/app-icon-256.png"
+    };
 
+    private Stage primaryStage;
     private TaskManagerService service;
 
     private final ListView<Task> taskListView = new ListView<>();
@@ -90,6 +98,7 @@ public class StudentTaskManagerApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        this.primaryStage = stage;
         service = new TaskManagerService(resolveInitialFileManager());
 
         BorderPane root = new BorderPane();
@@ -114,6 +123,7 @@ public class StudentTaskManagerApp extends Application {
         }
 
         stage.setTitle("Student Task Manager");
+        applyWindowIcons(stage);
         stage.setMinWidth(720);
         stage.setMinHeight(520);
         stage.setScene(scene);
@@ -126,6 +136,18 @@ public class StudentTaskManagerApp extends Application {
         loadInitialTasks();
         refreshView();
         stage.show();
+    }
+
+    private void applyWindowIcons(Stage stage) {
+        for (String path : ICON_RESOURCE_PATHS) {
+            try (InputStream stream = getClass().getResourceAsStream(path)) {
+                if (stream != null) {
+                    stage.getIcons().add(new Image(stream));
+                }
+            } catch (Exception ignored) {
+                // Non-fatal: continue with remaining icon sizes or default OS icon.
+            }
+        }
     }
 
     private TaskFileManager resolveInitialFileManager() {
@@ -560,6 +582,9 @@ public class StudentTaskManagerApp extends Application {
 
     private boolean confirmDiscardChanges(String header) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        if (primaryStage != null) {
+            alert.initOwner(primaryStage);
+        }
         alert.setTitle("Unsaved Changes");
         alert.setHeaderText(header);
         alert.setContentText("You have unsaved changes. Continuing will discard them.");
@@ -578,6 +603,9 @@ public class StudentTaskManagerApp extends Application {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION,
                 "Save your task changes before closing?",
                 saveAndExit, exitWithoutSaving, cancel);
+        if (primaryStage != null) {
+            alert.initOwner(primaryStage);
+        }
         alert.setTitle("Unsaved Changes");
         alert.setHeaderText("You have unsaved changes.");
 
